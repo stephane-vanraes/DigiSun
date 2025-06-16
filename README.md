@@ -29,12 +29,12 @@ To run this version of Digisun, you will need:
 Which can be downloaded and installed from https://www.python.org. <br />
 You will also need the following libraries:
 
-* pyqt5 
-* pymysql
-* configparser
-* numpy
-* pillow 
-* shapely 
+* pyqt5=5.9.2 `conda install pyqt=5`
+* pymysql=1.0.2
+* configparser=5.0.2
+* numpy=1.19.2
+* pillow=8.1.1
+* shapely=1.7.1
 
 Which can be installed with PIP in a shell with the command:
 

@@ -24,9 +24,11 @@ along with DigiSun.  If not, see <https://www.gnu.org/licenses/>.
 import sys
 import os
 #import configuration
-from PIL import Image
-if sys.platform == "win32":
-    import twain
+#from PIL import Image
+import subprocess
+import datetime
+#if sys.platform == "win32":
+#    import twain
 
 
 class scanner():
@@ -54,7 +56,8 @@ class scanner():
         """
         connect to the scanner using the scanner_name
         """
-        try:
+        pass
+        """try:
             self.scanner = self.sourceManager.OpenSource(scanner_name)
             self.scanner.SetCapability(twain.ICAP_XRESOLUTION,
                                        twain.TWTY_FIX32,
@@ -70,7 +73,7 @@ class scanner():
             self.scanner = None
             print("did not work!!")
             return False
-
+        """
     def set_scan_area(self,
                       left=0.0,
                       top=0.0,
@@ -100,7 +103,7 @@ class scanner():
         """
         print("enter in the scan method..")
 
-        self.scanner.RequestAcquire(0, 1)
+        """self.scanner.RequestAcquire(0, 1)
         info = self.scanner.GetImageInfo()
        
         self.handle = self.scanner.XferImageNatively()[0]
@@ -111,6 +114,21 @@ class scanner():
                          self.config.scan_format,
                          dpi=(self.config.dpi, self.config.dpi))
         return img_scanned
+        """
+        command = 'epsonscan2 --scan /home/sabrinabct/Projects/digisun/digisunSettings.SF2'
+        proc = subprocess.Popen(command, stdout = subprocess.PIPE, shell = True)
+        stdout, stderr = proc.communicate()
+        x = datetime.datetime.now()
+        year = x.strftime("%Y")
+        month = x.strftime("%m")
+        day = x.strftime("%d")
+        hour = x.strftime("%H")
+        minutes = x.strftime("%M")
+
+        print(stdout)
+        print(stderr)
+        os.rename('/home/sabrinabct/drawing_tmp/tmp.png',output_name)
+        
 
     def close_scanner(self):
         if self.scanner:

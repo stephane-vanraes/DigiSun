@@ -67,7 +67,8 @@ class Config():
         self.config.set('scanner', 'height', '36.0')
         self.config.set('scanner', 'left', '0.0')
         self.config.set('scanner', 'top', '0.0')
-        self.config.set('scanner', 'format', 'JPEG')
+        #self.config.set('scanner', 'format', 'JPEG')
+        self.config.set('scanner', 'format', 'png')
 
         self.config.add_section('database')
         self.config.set('database', 'host', '')

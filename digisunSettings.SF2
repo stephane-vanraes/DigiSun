@@ -1,0 +1,25 @@
+﻿{
+  "Preset": [
+    {
+      "0": [
+        {
+          "AutoSize": { "int": 0 },
+          "ColorType": { "int": 1 },
+          "Resolution": { "int": 150 },
+          "Brightness": { "int": 0 },
+          "Contrast": { "int": 0 },
+          "ScanAreaWidth": { "int":1653},
+          "ScanAreaHeight": { "int":2067},
+          "FunctionalUnit": { "int": 0 },
+          "ImageFormat": { "int":4},
+          "UserDefinePath": { "string": "/home/sabrinabct/drawing_tmp" },
+          "JpegQuality": { "int": 100 },
+          "JpegQualityForJpeg": { "int": 100 },
+          "FileNamePrefix": { "string":"tmp" },
+          "Orientation": { "int": 0 },
+          "Folder": {"int": 101}
+        }
+      ]
+    }
+  ]
+}

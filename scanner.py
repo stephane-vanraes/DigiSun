@@ -27,6 +27,7 @@ import os
 #from PIL import Image
 import subprocess
 import datetime
+import shutil
 #if sys.platform == "win32":
 #    import twain
 
@@ -115,7 +116,10 @@ class scanner():
                          dpi=(self.config.dpi, self.config.dpi))
         return img_scanned
         """
-        command = 'epsonscan2 --scan /home/sabrinabct/Projects/digisun/digisunSettings.SF2'
+        #print(output_name)
+
+        #command = 'epsonscan2 --scan /home/uset/Sofware/digisun/digisunSettings.SF2'
+        command = 'epsonscan2 --scan "/home/uset/EPSON Scanner/python/digisunSettings.SF2" '
         proc = subprocess.Popen(command, stdout = subprocess.PIPE, shell = True)
         stdout, stderr = proc.communicate()
         x = datetime.datetime.now()
@@ -127,7 +131,8 @@ class scanner():
 
         print(stdout)
         print(stderr)
-        os.rename('/home/sabrinabct/drawing_tmp/tmp.png',output_name)
+        #os.rename('/home/uset/Data/drawing_tmp/xxxxx.png',output_name)
+        shutil.move('/home/uset/Data/drawing_tmp/xxxxx.png',output_name)
         
 
     def close_scanner(self):

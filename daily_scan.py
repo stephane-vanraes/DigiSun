@@ -53,8 +53,8 @@ class DailyScan(QtWidgets.QWidget):
         self.check_scanner()
 
         # to do: height plus grand pour le bouton du scan. Icon de scanner?
-        # self.but_scan = QtWidgets.QPushButton('Scan and save', self)
-        # self.widget_left_layout.addWidget(self.but_scan)
+        #self.but_scan = QtWidgets.QPushButton('Scan and save', self)
+        #self.widget_left_layout.addWidget(self.but_scan)
 
     
     def check_scanner(self):
@@ -154,7 +154,7 @@ class DailyScan(QtWidgets.QWidget):
         self.drawing_date_linedit.dateChanged.connect(self.update_datetime)
 
         self.but_scan = QtWidgets.QPushButton('Scan and save', self)
-        self.but_scan.setDisabled(True)
+        self.but_scan.setEnabled(True)
         self.but_analyse = QtWidgets.QPushButton('Drawing analyse', self)
         self.but_scan.clicked.connect(lambda: self.scan_drawing())
         self.but_add = QtWidgets.QPushButton('Add drawing', self)
@@ -399,11 +399,14 @@ class DailyScan(QtWidgets.QWidget):
             return
 
         my_scanner = scanner.scanner(self.config)
-        scanner_name = my_scanner.get_scanner_name()
+        drawing_path = self.check_scanned_drawing_directory()
+        my_scanner.scan(drawing_path)
+
+        """scanner_name = my_scanner.get_scanner_name()
         my_scanner.set_scanner(scanner_name[0])
         my_scanner.set_scan_area()
         
-        drawing_path = self.check_scanned_drawing_directory()
+        
 
         print(drawing_path, type(drawing_path))
         if drawing_path:
@@ -420,3 +423,4 @@ class DailyScan(QtWidgets.QWidget):
                     return
             
             my_scanner.scan(drawing_path)
+        """

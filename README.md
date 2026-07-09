@@ -58,3 +58,60 @@ After the installation of Python 3, Digisun and its dependencies (libraries), th
 `python3 digisun.py`
 
 Make sure you configure the settings for your use case in the file in `digisun_2018/data/digisun.ini`.
+
+# Configuration file (data/digisun.ini)
+The `data/digisun.ini` file is read by [configuration.py](configuration.py) and holds four sections. It is not committed with real values (see `.gitignore`) — copy the template below and fill it in for your site.
+
+```ini
+[drawings]
+path =
+prefix =
+suffix =
+extension =
+filename_structure =
+directory_structure =
+
+[analyse]
+group_extra1 =
+group_extra2 =
+group_extra3 =
+level =
+group_number = 0
+
+[scanner]
+dpi = 300
+width = 28.2
+height = 36.0
+left = 0.0
+top = 0.0
+format = png
+
+[database]
+host =
+user =
+passwd =
+name =
+port = 3306
+```
+
+**`[drawings]`** — where scanned drawings are archived and how their filenames/subdirectories are built:
+* `path` — root directory of the drawing archive.
+* `prefix` / `suffix` — text glued before/after the timestamp in each filename (e.g. `prefix=usd` for USET drawings, `prefix=loc-d` for Locarno drawings).
+* `extension` — file extension, without the leading dot separator (e.g. `jpg`, `JPG`).
+* `filename_structure` — either `YYYYmmddHHMM` or `YYYYmmdd`, selecting the `strftime` pattern used to name files.
+* `directory_structure` — either `YYYY/mm`, `YYYY`, or empty, selecting the subdirectory layout under `path`.
+
+**`[analyse]`** — level of detail captured during drawing analysis:
+* `level` — historically stored as the literal string `['group', 'dipole', 'area']` (a stringified Python list); the code only checks substring membership (e.g. `'area' in self.config.level`), so any combination of `group`, `dipole`, `area` works.
+* `group_extra1` / `group_extra2` / `group_extra3` — labels for optional extra per-group fields (e.g. `group_extra1=weighted`); leave empty to disable.
+* `group_number` — `1` enables manual editing of the group number field in the UI, `0` disables it.
+
+**`[scanner]`** — physical scan parameters (only used with an EPSON scanner via `epsonscan2`):
+* `dpi` — scan resolution.
+* `width` / `height` — scan area size in cm (28.2 x 36.0 matches the standard sunspot drawing template).
+* `left` / `top` — scan area offset in cm.
+* `format` — image format written by the scanner (`png` or `JPEG`).
+
+**`[database]`** — MySQL connection used to store extracted data:
+* `host`, `user`, `passwd`, `name` — connection credentials and schema name.
+* `port` — defaults to `3306`.

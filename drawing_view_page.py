@@ -54,7 +54,7 @@ class DrawingViewPage(QtWidgets.QWidget):
         self.scroll_widget_left_up.setWidgetResizable(True)
         self.widget_left_up = QtWidgets.QWidget()
         self.scroll_widget_left_up.setMinimumWidth(left_column_maximum_width)
-        self.scroll_widget_left_up.setMaximumHeight(self.height()/2.)
+        self.scroll_widget_left_up.setMaximumHeight(int(self.height()/2.))
         self.widget_left_up.setStyleSheet("background-color:lightgray;")
         self.scroll_widget_left_up.setWidget(self.widget_left_up)
 
@@ -65,7 +65,7 @@ class DrawingViewPage(QtWidgets.QWidget):
         self.widget_left_up.setLayout(self.widget_left_up_layout)
 
         self.widget_left_middle = QtWidgets.QWidget()
-        self.widget_left_middle.setMaximumHeight(self.height()/3.)
+        self.widget_left_middle.setMaximumHeight(int(self.height()/3.))
         self.widget_left_middle.setStyleSheet("background-color:lightgray;")
         self.widget_left_middle_layout = QtWidgets.QVBoxLayout()
         self.widget_left_middle_layout.setContentsMargins(0, 0, 0, 0)
@@ -76,7 +76,7 @@ class DrawingViewPage(QtWidgets.QWidget):
 
         self.widget_left_down = QtWidgets.QWidget()
         self.widget_left_down.setMaximumWidth(left_column_maximum_width)
-        self.widget_left_down.setMinimumHeight(self.height()/3.)
+        self.widget_left_down.setMinimumHeight(int(self.height()/3.))
         self.widget_left_down.setStyleSheet("background-color:lightblue;")
         self.widget_left_down_layout = QtWidgets.QVBoxLayout()
         self.widget_left_down_layout.setContentsMargins(0, 0, 0, 0)

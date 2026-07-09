@@ -652,7 +652,7 @@ class DrawingAnalysePage(QtWidgets.QMainWindow):
                                                 .calibrated_radius/30)
                             frame_size_pixel += frame_step_pixel
 
-                    self.label_right.frame_size = frame_size_pixel
+                    self.label_right.frame_size = int(frame_size_pixel)
                     if step != 0:
                         self.label_right.set_img()
 
@@ -713,9 +713,9 @@ class DrawingAnalysePage(QtWidgets.QMainWindow):
                 extra_width)
         
             self.horizontal_scroll_bar.setValue(
-                self.horizontal_scroll_bar.maximum() * pos_x)
+                int(self.horizontal_scroll_bar.maximum() * pos_x))
             self.vertical_scroll_bar.setValue(
-                self.vertical_scroll_bar.maximum() * pos_y)
+                int(self.vertical_scroll_bar.maximum() * pos_y))
 
     def set_group_visualisation(self):
         self.label_right.group_visu.set_opposite_value()

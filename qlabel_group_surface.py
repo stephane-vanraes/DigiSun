@@ -27,7 +27,8 @@ import analyse_mode_bool
 from shapely.geometry import Point
 from shapely.geometry.polygon import Polygon
 from PyQt5 import QtGui, QtWidgets, QtCore
-from PIL import Image, ImageQt
+from PIL import Image
+import pil_qt_compat
 
 __author__ = "Mael Panouillot, Sabrina Bechet"
 
@@ -488,7 +489,7 @@ class QLabelGroupSurface(QtWidgets.QLabel):
     def np2qpixmap(self, np_img):
         """convert np array into pixmap"""
         im8 = Image.fromarray(np_img)
-        imQt = QtGui.QImage(ImageQt.ImageQt(im8))
+        imQt = pil_qt_compat.ImageQt(im8)
 
         return QtGui.QPixmap.fromImage(imQt)
 

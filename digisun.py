@@ -63,8 +63,8 @@ class mainWindow(QtWidgets.QMainWindow):
         #self.showMaximized()
         screen_available_geometry = QtWidgets.QDesktopWidget()\
                                          .availableGeometry()
-        self.setMinimumWidth(screen_available_geometry.width()/2.)
-        self.setMinimumHeight(screen_available_geometry.height()/2.)
+        self.setMinimumWidth(int(screen_available_geometry.width()/2.))
+        self.setMinimumHeight(int(screen_available_geometry.height()/2.))
         self.setMaximumWidth(screen_available_geometry.width())
         self.setMaximumHeight(screen_available_geometry.height() - 50)
 
@@ -130,8 +130,8 @@ class mainWindow(QtWidgets.QMainWindow):
         frameGm = self.frameGeometry()
         desktop_rect = QtWidgets.QDesktopWidget().availableGeometry()
         center = desktop_rect.center()
-        frameGm.moveCenter(QtCore.QPoint(center.x() - self.width()*0.5,
-                                         center.y() - self.height()*0.5))
+        frameGm.moveCenter(QtCore.QPoint(int(center.x() - self.width()*0.5),
+                                         int(center.y() - self.height()*0.5)))
         self.move(frameGm.topLeft())
 
     def daily_switch_to_drawing_analyse(self, loc=0):

@@ -90,9 +90,9 @@ class ListPage(QtWidgets.QWidget):
             progressBar_analysed = QtWidgets.QProgressBar()
             progressBar_area = QtWidgets.QProgressBar()
  
-            progressBar_calib.setValue(dico_values[2])
-            progressBar_analysed.setValue(dico_values[3])
-            progressBar_area.setValue(dico_values[4])
+            progressBar_calib.setValue(int(dico_values[2]))
+            progressBar_analysed.setValue(int(dico_values[3]))
+            progressBar_area.setValue(int(dico_values[4]))
             
             self.table.setCellWidget(count, 2, progressBar_calib)
             self.table.setCellWidget(count, 3, progressBar_analysed)
@@ -327,9 +327,9 @@ class BulkAnalysePage(BulkViewPage):
         self.day_list_page = DayListPage()
         self.date_selection_page = DateSelectionPage()
 
-        self.widget_left_up.setMaximumHeight(self.height()/2.)
+        self.widget_left_up.setMaximumHeight(int(self.height()/2.))
         self.widget_left_up.setMaximumWidth(self.width() )
-        self.widget_left_down.setMinimumWidth(self.height()/2.)
+        self.widget_left_down.setMinimumWidth(int(self.height()/2.))
 
         #self.widget_center.setMinimumHeight(self.height()*2.)
         
@@ -710,8 +710,8 @@ class BulkAnalysePage(BulkViewPage):
             self.get_month_dico()
             self.month_list_page.table.setRowCount(len(self.dict_month))
             self.month_list_page.draw_table(self.dict_month, self.config.level)
-            self.month_list_page.setMinimumWidth(self.width()/2.)
-            self.month_list_page.setMinimumHeight(self.height()/2.)
+            self.month_list_page.setMinimumWidth(int(self.width()/2.))
+            self.month_list_page.setMinimumHeight(int(self.height()/2.))
             self.widget_center_layout.addWidget(self.month_list_page,
                                                 0,
                                                 QtCore.Qt.AlignCenter)
@@ -726,8 +726,8 @@ class BulkAnalysePage(BulkViewPage):
             self.day_list_page.table.setRowCount(len(self.dict_day))
             self.day_list_page.draw_table(self.dict_day, self.config.level)
             
-            self.day_list_page.setMinimumWidth(self.width()/2.)
-            self.day_list_page.setMinimumHeight(self.height()/2.)
+            self.day_list_page.setMinimumWidth(int(self.width()/2.))
+            self.day_list_page.setMinimumHeight(int(self.height()/2.))
             self.widget_right_layout.addWidget(self.day_list_page,
                                                0,
                                                QtCore.Qt.AlignCenter)

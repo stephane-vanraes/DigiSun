@@ -27,7 +27,7 @@ import coordinates
 import analyse_mode_bool
 from PyQt5 import QtGui, QtWidgets, QtCore
 from PIL import Image
-from PIL.ImageQt import ImageQt
+from pil_qt_compat import ImageQt
 
 
 def rgb2gray(rgb):
@@ -145,7 +145,7 @@ class QLabelDrawing(QtWidgets.QLabel):
             img = Image.open(self.file_path)
             self.drawing_width = img.size[0]
             self.drawing_height = img.size[1]
-            qim = ImageQt(img)  # convert PIL image to a PIL.ImageQt object
+            qim = ImageQt(img)  # convert PIL image to a PyQt5-native QImage
             self.drawing_pixMap = QtGui.QPixmap.fromImage(qim)
 
             #print("img width: ", self.drawing_width, self.drawing_height)
@@ -172,7 +172,7 @@ class QLabelDrawing(QtWidgets.QLabel):
         if (self.helper_grid_position_clicked and
                 self.current_drawing.calibrated):
             pen_helper_grid = QtGui.QPen(QtCore.Qt.magenta)
-            pen_helper_grid.setWidth(self.pen_width/5.)
+            pen_helper_grid.setWidth(int(self.pen_width/5.))
             pen_helper_grid.setStyle(QtCore.Qt.DotLine)
             painter.setPen(pen_helper_grid)
 
@@ -196,7 +196,7 @@ class QLabelDrawing(QtWidgets.QLabel):
                     self.current_drawing.calibrated_center.y +
                     y_lst_0_180[0] + 20)
                 font = QtGui.QFont()
-                font.setPixelSize(self.img_mean_dimension/200.)
+                font.setPixelSize(int(self.img_mean_dimension/200.))
                 painter.setFont(font)
                 painter.drawText(point, str(interval))
                 """for i in range(len(x_lst_0_180)):
@@ -369,10 +369,12 @@ class QLabelDrawing(QtWidgets.QLabel):
                             y_lst_minus90_0[i])
 
             painter.setPen(large_pen)
-            painter.drawPoint(self.current_drawing.calibrated_center.x,
-                              self.current_drawing.calibrated_center.y)
-            painter.drawPoint(self.current_drawing.calibrated_north.x,
-                              self.current_drawing.calibrated_north.y)
+            painter.drawPoint(QtCore.QPointF(
+                self.current_drawing.calibrated_center.x,
+                self.current_drawing.calibrated_center.y))
+            painter.drawPoint(QtCore.QPointF(
+                self.current_drawing.calibrated_north.x,
+                self.current_drawing.calibrated_north.y))
 
         if ((self.group_visu.value or self.surface_mode.value) and
                 self.current_drawing.calibrated):
@@ -380,7 +382,7 @@ class QLabelDrawing(QtWidgets.QLabel):
             pen_border.setWidth(self.pen_width)
             pen_border.setStyle(QtCore.Qt.DotLine)
             pen_selected = QtGui.QPen(QtCore.Qt.SolidLine)
-            pen_selected.setWidth(self.pen_width * 1.5)
+            pen_selected.setWidth(int(self.pen_width * 1.5))
             pen_selected.setColor(QtGui.QColor(77, 185, 88))
             group_pen = QtGui.QPen(QtCore.Qt.blue)
             group_pen.setWidth(self.pen_width )
@@ -430,8 +432,10 @@ class QLabelDrawing(QtWidgets.QLabel):
                                 x_min, y_min, self.frame_size, self.frame_size)
                         else:
                             painter.setPen(group_pen)
-                            painter.drawLine(x, y - 10, x, y + 10)
-                            painter.drawLine(x-10, y, x+10, y)
+                            painter.drawLine(QtCore.QPointF(x, y - 10),
+                                             QtCore.QPointF(x, y + 10))
+                            painter.drawLine(QtCore.QPointF(x-10, y),
+                                             QtCore.QPointF(x+10, y))
 
                             painter.setPen(pen_selected)
                             painter.drawEllipse(
@@ -448,12 +452,12 @@ class QLabelDrawing(QtWidgets.QLabel):
             pen_point = QtGui.QPen(QtCore.Qt.blue)
             pen_point.setWidth(self.pen_width * 2)
             pen_line = QtGui.QPen(QtCore.Qt.blue)
-            pen_line.setWidth(self.pen_width/2.)
+            pen_line.setWidth(int(self.pen_width/2.))
             pen_point_selected = QtGui.QPen()
             pen_point_selected.setWidth(self.pen_width * 2)
             pen_point_selected.setColor(QtGui.QColor(77, 185, 88))
             pen_line_selected = QtGui.QPen()
-            pen_line_selected.setWidth(self.pen_width / 2.)
+            pen_line_selected.setWidth(int(self.pen_width / 2.))
             pen_line_selected.setColor(QtGui.QColor(77, 185, 88))
 
             for i in range(self.current_drawing.group_count):
@@ -503,18 +507,19 @@ class QLabelDrawing(QtWidgets.QLabel):
 
                     # remove the visualization of the previous dipole when click to add one.
                     if len(self.dipole_points)!=2:
-                        painter.drawLine(dip1_x, dip1_y, dip2_x, dip2_y)
+                        painter.drawLine(QtCore.QPointF(dip1_x, dip1_y),
+                                         QtCore.QPointF(dip2_x, dip2_y))
 
         if (self.add_dipole_mode.value and self.current_drawing.calibrated):
             pen_point = QtGui.QPen(QtCore.Qt.blue)
             pen_point.setWidth(self.pen_width * 2)
             pen_line = QtGui.QPen(QtCore.Qt.blue)
-            pen_line.setWidth(self.pen_width/2.)
+            pen_line.setWidth(int(self.pen_width/2.))
             pen_point_selected = QtGui.QPen()
             pen_point_selected.setWidth(self.pen_width * 2)
             pen_point_selected.setColor(QtGui.QColor(77, 185, 88))
             pen_line_selected = QtGui.QPen()
-            pen_line_selected.setWidth(self.pen_width / 2.)
+            pen_line_selected.setWidth(int(self.pen_width / 2.))
             pen_line_selected.setColor(QtGui.QColor(77, 185, 88))
 
             if len(self.dipole_points) == 2:
